@@ -1,0 +1,27 @@
+# Static portfolio on a self-hosted Docker host behind a Cloudflare Tunnel.
+# No host port: cloudflared (another stack) reaches it over the shared
+# external `edge` network as `portfolio-web`.
+#
+#   docker network create edge   # once per host
+#   docker compose -p portfolio -f docker-compose.selfhost.yml up -d --build
+
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    networks:
+      edge:
+        aliases: [portfolio-web]
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  edge:
+    external: true
