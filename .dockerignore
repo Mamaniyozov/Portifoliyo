@@ -10,6 +10,7 @@ Dockerfile
 .dockerignore
 docker-compose.selfhost.yml
 deploy/
+!deploy/nginx.conf
 
 # Backend & server files
 api/
