@@ -1,0 +1,40 @@
+# Same exclusions as .vercelignore, plus deploy/VCS files.
+.git
+.github
+.gitattributes
+.gitignore
+.vercelignore
+vercel.json
+railway.json
+Dockerfile
+.dockerignore
+docker-compose.selfhost.yml
+deploy/
+
+# Backend & server files
+api/
+config/
+manage.py
+db.sqlite3
+*.sqlite3
+venv/
+__pycache__/
+*.py
+
+# Build & tooling configs
+src/
+vite.config.ts
+node_modules/
+package.json
+package-lock.json
+
+# Agent & workspace metadata
+.claude/
+.claude-flow/
+.swarm/
+.mcp.json
+goals.md
+CLAUDE.md
+README.md
+.env
+.env.*
